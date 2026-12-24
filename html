@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urbano Studio · Catálogo de Moda</title>
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #6b6258;
+      --accent: #c2410c;
+      --accent-dark: #9a3412;
+      --border: #e5ddd1;
+      --shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 96px;
+    }
+    header {
+      background: #141210;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    header h1 { font-size: 1.15rem; letter-spacing: 1px; text-transform: uppercase; }
+    header span { font-size: 0.78rem; color: #fdba74; font-weight: 600; }
+
+    .hero {
+      max-width: 1020px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+    .hero-banner {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 190px;
+      display: flex;
+      align-items: flex-end;
+      background: linear-gradient(120deg, rgba(20,18,16,0.82), rgba(194,65,12,0.55)),
+                  url("https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&q=80") center/cover;
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+      color: #fff;
+    }
+    .hero-banner h2 { font-size: 1.5rem; margin-bottom: 6px; }
+    .hero-banner p { font-size: 0.9rem; opacity: 0.92; max-width: 480px; }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 16px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      padding: 0 16px 20px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      background: #e5ddd1;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .tag { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 700; letter-spacing: 0.5px; }
+    .title { font-size: 1rem; font-weight: 700; }
+    .price { font-size: 1.05rem; font-weight: 800; color: var(--accent); }
+
+    .opt-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #faf8f5;
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.selected {
+      background: #141210;
+      color: #fff;
+      border-color: #141210;
+    }
+
+    .btn-add {
+      margin-top: auto;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add:hover { background: var(--accent-dark); }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      max-width: 680px;
+      margin: 0 auto;
+      background: #141210;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+      cursor: pointer;
+      z-index: 30;
+    }
+    .cart-bar.show { display: flex; }
+    .cart-bar .cta { background: var(--accent); padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 18px 26px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-btn { border: none; background: #eee; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .cart-item small { color: var(--muted); display: block; }
+    .rm-btn { border: none; background: #fee2e2; color: #b91c1c; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .total-row { display: flex; justify-content: space-between; font-size: 1.08rem; font-weight: 800; margin: 14px 0; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.9rem;
+    }
+    .btn-ws {
+      width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 12px;
+      padding: 13px; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Urbano Studio</h1>
+    <span>Moda &amp; Básicos · Envíos a todo el país</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-banner">
+      <div>
+        <h2>Nueva Colección 2026</h2>
+        <p>Prendas en algodón 230g. Elige tu talla y color favorito, arma tu carrito y pide directo por WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="filters" id="filters"></div>
+  <main class="grid" id="grid"></main>
+
+  <div class="cart-bar" id="cartBar" onclick="openCart()">
+    <div id="cartCount">0 prendas</div>
+    <div class="cta" id="cartTotalBtn">Ver pedido · $0</div>
+  </div>
+
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeCart()">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Tu pedido</h2>
+        <button class="close-btn" onclick="closeCart()">&times;</button>
+      </div>
+      <div id="cartList"></div>
+      <div class="total-row"><span>Total</span><span id="modalTotal">$0</span></div>
+
+      <div class="field"><label>Nombre completo</label><input id="cNombre" placeholder="Ej. Valentina Gómez" /></div>
+      <div class="field"><label>Teléfono / WhatsApp</label><input id="cTel" placeholder="Ej. 300 123 4567" /></div>
+      <div class="field"><label>Ciudad y dirección de envío</label><input id="cDir" placeholder="Ej. Envigado, Calle 38 Sur #42-10" /></div>
+      <div class="field">
+        <label>Método de pago</label>
+        <select id="cPago">
+          <option>Pago contra entrega</option>
+          <option>Nequi / Transferencia</option>
+          <option>Link de pago (Wompi)</option>
+        </select>
+      </div>
+      <div class="field"><label>Notas (opcional)</label><textarea id="cNotas" rows="2" placeholder="Ej. Empaque para regalo"></textarea></div>
+      <button class="btn-ws" onclick="enviarWhatsApp()">Confirmar pedido por WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP = "573016036393";
+    const productos = [
+      { id: "CAM-01", cat: "Camisetas", nombre: "Camiseta Oversize 230g", precio: 49900, tallas: ["S", "M", "L", "XL"], colores: ["Negro", "Hueso", "Terracota"], img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" },
+      { id: "CAM-02", cat: "Camisetas", nombre: "Pack x3 Básicas Premium", precio: 135000, tallas: ["S", "M", "L", "XL"], colores: ["Surtido Tierra", "Negro/Blanco/Nude"], img: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" },
+      { id: "BUZ-01", cat: "Buzos", nombre: "Hoodie Heavyweight", precio: 119900, tallas: ["S", "M", "L"], colores: ["Arena", "Carbón"], img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
+      { id: "PAN-01", cat: "Pantalones", nombre: "Cargo Relaxed Fit", precio: 129900, tallas: ["28", "30", "32", "34"], colores: ["Verde Oliva", "Negro"], img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    const seleccion = {};
+    const carrito = [];
+    let catActiva = "Todas";
+    const cop = n => "$" + Number(n).toLocaleString("es-CO");
+
+    productos.forEach(p => seleccion[p.id] = { talla: p.tallas[0], color: p.colores[0] });
+
+    function renderFilters() {
+      const cats = ["Todas", ...new Set(productos.map(p => p.cat))];
+      document.getElementById("filters").innerHTML = cats.map(c =>
+        `<button class="filter-btn ${c === catActiva ? 'active' : ''}" onclick="catActiva='${c}';renderFilters();renderGrid();">${c}</button>`
+      ).join("");
+    }
+
+    function setOpt(id, key, val) {
+      seleccion[id][key] = val;
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const list = catActiva === "Todas" ? productos : productos.filter(p => p.cat === catActiva);
+      document.getElementById("grid").innerHTML = list.map(p => {
+        const s = seleccion[p.id];
+        return `
+          <article class="card">
+            <img src="${p.img}" alt="${p.nombre}" />
+            <div class="card-body">
+              <span class="tag">${p.cat}</span>
+              <h3 class="title">${p.nombre}</h3>
+              <div class="price">${cop(p.precio)}</div>
+              <div class="opt-label">Talla:</div>
+              <div class="chips">${p.tallas.map(t => `<button class="chip ${s.talla === t ? 'selected' : ''}" onclick="setOpt('${p.id}','talla','${t}')">${t}</button>`).join("")}</div>
+              <div class="opt-label">Color:</div>
+              <div class="chips">${p.colores.map(c => `<button class="chip ${s.color === c ? 'selected' : ''}" onclick="setOpt('${p.id}','color','${c}')">${c}</button>`).join("")}</div>
+              <button class="btn-add" onclick="agregar('${p.id}')">Agregar al carrito</button>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function agregar(id) {
+      const p = productos.find(x => x.id === id);
+      const s = seleccion[id];
+      const existente = carrito.find(i => i.id === id && i.talla === s.talla && i.color === s.color);
+      if (existente) existente.qty++;
+      else carrito.push({ id: p.id, nombre: p.nombre, precio: p.precio, talla: s.talla, color: s.color, qty: 1 });
+      renderBar();
+    }
+
+    function eliminar(idx) {
+      carrito.splice(idx, 1);
+      renderBar();
+      renderModal();
+    }
+
+    function renderBar() {
+      const qty = carrito.reduce((a, b) => a + b.qty, 0);
+      const total = carrito.reduce((a, b) => a + b.precio * b.qty, 0);
+      const bar = document.getElementById("cartBar");
+      bar.classList.toggle("show", qty > 0);
+      document.getElementById("cartCount").textContent = `${qty} ${qty === 1 ? 'prenda' : 'prendas'}`;
+      document.getElementById("cartTotalBtn").textContent = `Ver pedido · ${cop(total)}`;
+    }
+
+    function renderModal() {
+      const total = carrito.reduce((a, b) => a + b.precio * b.qty, 0);
+      document.getElementById("cartList").innerHTML = carrito.length
+        ? carrito.map((i, idx) => `
+          <div class="cart-item">
+            <div>
+              <strong>${i.qty}x ${i.nombre}</strong>
+              <small>Talla ${i.talla} · Color ${i.color} · ${cop(i.precio * i.qty)}</small>
+            </div>
+            <button class="rm-btn" onclick="eliminar(${idx})">Quitar</button>
+          </div>`).join("")
+        : "<p>Tu carrito está vacío.</p>";
+      document.getElementById("modalTotal").textContent = cop(total);
+    }
+
+    function openCart() { renderModal(); document.getElementById("modalBg").classList.add("open"); }
+    function closeCart() { document.getElementById("modalBg").classList.remove("open"); }
+
+    function enviarWhatsApp() {
+      if (!carrito.length) return;
+      const total = carrito.reduce((a, b) => a + b.precio * b.qty, 0);
+      const nombre = document.getElementById("cNombre").value.trim() || "Cliente";
+      const tel = document.getElementById("cTel").value.trim() || "No indicado";
+      const dir = document.getElementById("cDir").value.trim() || "Por confirmar";
+      const pago = document.getElementById("cPago").value;
+      const notas = document.getElementById("cNotas").value.trim();
+
+      let msg = `Hola *Urbano Studio*, quiero hacer este pedido:%0A%0A`;
+      carrito.forEach(i => {
+        msg += `• ${i.qty}x ${i.nombre} (Talla ${i.talla}, ${i.color}) - ${cop(i.precio * i.qty)}%0A`;
+      });
+      msg += `%0A*Total:* ${cop(total)}%0A*Cliente:* ${encodeURIComponent(nombre)}%0A*Teléfono:* ${encodeURIComponent(tel)}%0A*Envío:* ${encodeURIComponent(dir)}%0A*Pago:* ${encodeURIComponent(pago)}%0A`;
+      if (notas) msg += `*Notas:* ${encodeURIComponent(notas)}%0A`;
+      window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank");
+    }
+
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
