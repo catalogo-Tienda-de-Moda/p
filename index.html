@@ -131,15 +131,6 @@
       color: #fff;
       border-color: #141210;
     }
-    .swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 6px;
-      border: 1px solid rgba(0,0,0,0.22);
-      vertical-align: middle;
-    }
 
     .btn-add {
       margin-top: auto;
@@ -241,7 +232,7 @@
     <div class="hero-banner">
       <div>
         <h2>Nueva Colección 2026</h2>
-        <p>Prendas en algodón 230g. Elige tu talla y color favorito, arma tu carrito y pide directo por WhatsApp.</p>
+        <p>Prendas en algodón 230g. Elige tu talla, arma tu carrito y pide directo por WhatsApp.</p>
       </div>
     </div>
   </section>
@@ -297,19 +288,6 @@
   <script>
     const WHATSAPP = "573016036393";
 
-    const PALETA = {
-      "negro": "#141210",
-      "hueso": "#ede6da",
-      "terracota": "#c2410c",
-      "surtido tierra": "#a16207",
-      "negro/blanco/nude": "#57534e",
-      "marrón": "#5c3a21",
-      "arena": "#d6c7b2",
-      "carbón": "#3f3f46",
-      "verde oliva": "#4d5d3b",
-      "beige": "#d8c3a5"
-    };
-
     const productos = [
       {
         id: "CAM-01",
@@ -317,13 +295,7 @@
         nombre: "Camiseta Oversize 230g",
         precio: 49900,
         tallas: ["S", "M", "L", "XL"],
-        colores: ["Negro", "Hueso", "Terracota"],
-        imagenes: {
-          "Negro": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80",
-          "Hueso": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
-          "Terracota": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80"
-        },
-        imgDefault: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80"
+        imagen: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: "CAM-02",
@@ -331,12 +303,7 @@
         nombre: "Pack x3 Básicas Premium",
         precio: 135000,
         tallas: ["S", "M", "L", "XL"],
-        colores: ["Surtido Tierra", "Negro/Blanco/Nude"],
-        imagenes: {
-          "Surtido Tierra": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80",
-          "Negro/Blanco/Nude": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=600&q=80"
-        },
-        imgDefault: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80"
+        imagen: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: "BUZ-01",
@@ -344,13 +311,7 @@
         nombre: "Hoodie Heavyweight",
         precio: 119900,
         tallas: ["S", "M", "L"],
-        colores: ["Marrón", "Arena", "Carbón"],
-        imagenes: {
-          "Marrón": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80",
-          "Arena": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
-          "Carbón": "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=600&q=80"
-        },
-        imgDefault: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80"
+        imagen: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: "PAN-01",
@@ -358,13 +319,7 @@
         nombre: "Cargo Relaxed Fit",
         precio: 129900,
         tallas: ["28", "30", "32", "34"],
-        colores: ["Negro", "Verde Oliva", "Beige"],
-        imagenes: {
-          "Negro": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80",
-          "Verde Oliva": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80",
-          "Beige": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=600&q=80"
-        },
-        imgDefault: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80"
+        imagen: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80"
       }
     ];
 
@@ -373,38 +328,10 @@
     let catActiva = "Todas";
     const cop = n => "$" + Number(n).toLocaleString("es-CO");
 
-    productos.forEach(p => seleccion[p.id] = { talla: p.tallas[0], color: p.colores[0] });
+    productos.forEach(p => seleccion[p.id] = { talla: p.tallas[0] });
 
-    function normColor(c) {
-      return String(c || "").trim().toLowerCase();
-    }
-
-    function getImagenProducto(p, color) {
-      const target = normColor(color);
-      if (p.imagenes) {
-        const entry = Object.entries(p.imagenes).find(([k]) => normColor(k) === target);
-        if (entry && entry[1]) return entry[1];
-      }
-      return p.imgDefault || "";
-    }
-
-    function setOpt(id, key, val) {
-      seleccion[id][key] = val;
-      if (key === "color") {
-        const p = productos.find(x => x.id === id);
-        const imgEl = document.getElementById(`img-${id}`);
-        if (p && imgEl) {
-          imgEl.alt = `${p.nombre} - ${val}`;
-          imgEl.src = getImagenProducto(p, val);
-        }
-        const card = document.querySelector(`[data-prod-id="${id}"]`);
-        if (card) {
-          card.querySelectorAll("[data-color-chip]").forEach(btn => {
-            btn.classList.toggle("selected", normColor(btn.dataset.colorChip) === normColor(val));
-          });
-        }
-        return;
-      }
+    function setTalla(id, talla) {
+      seleccion[id].talla = talla;
       renderGrid();
     }
 
@@ -421,18 +348,13 @@
         const s = seleccion[p.id];
         return `
           <article class="card" data-prod-id="${p.id}">
-            <img id="img-${p.id}" src="${getImagenProducto(p, s.color)}" alt="${p.nombre} - ${s.color}" onerror="this.onerror=null;this.src='${p.imgDefault}';" />
+            <img id="img-${p.id}" src="${p.imagen}" alt="${p.nombre}" />
             <div class="card-body">
               <span class="tag">${p.cat}</span>
               <h3 class="title">${p.nombre}</h3>
               <div class="price">${cop(p.precio)}</div>
               <div class="opt-label">Talla:</div>
-              <div class="chips">${p.tallas.map(t => `<button type="button" class="chip ${s.talla === t ? 'selected' : ''}" onclick="setOpt('${p.id}','talla','${t}')">${t}</button>`).join("")}</div>
-              <div class="opt-label">Color:</div>
-              <div class="chips">${p.colores.map(c => {
-                const hex = PALETA[normColor(c)] || "#d6d3d1";
-                return `<button type="button" data-color-chip="${c}" class="chip ${normColor(s.color) === normColor(c) ? 'selected' : ''}" onclick="setOpt('${p.id}','color','${c}')"><span class="swatch" style="background:${hex}"></span>${c}</button>`;
-              }).join("")}</div>
+              <div class="chips">${p.tallas.map(t => `<button type="button" class="chip ${s.talla === t ? 'selected' : ''}" onclick="setTalla('${p.id}','${t}')">${t}</button>`).join("")}</div>
               <button type="button" class="btn-add" onclick="agregar('${p.id}')">Agregar al carrito</button>
             </div>
           </article>`;
@@ -441,10 +363,10 @@
 
     function agregar(id) {
       const p = productos.find(x => x.id === id);
-      const s = seleccion[id];
-      const existente = carrito.find(i => i.id === id && i.talla === s.talla && i.color === s.color);
+      const talla = seleccion[id].talla;
+      const existente = carrito.find(i => i.id === id && i.talla === talla);
       if (existente) existente.qty++;
-      else carrito.push({ id: p.id, nombre: p.nombre, precio: p.precio, talla: s.talla, color: s.color, qty: 1 });
+      else carrito.push({ id: p.id, nombre: p.nombre, precio: p.precio, talla, qty: 1 });
       renderBar();
     }
 
@@ -469,7 +391,7 @@
           <div class="cart-item">
             <div>
               <strong>${i.qty}x ${i.nombre}</strong>
-              <small>Talla ${i.talla} · Color ${i.color} · ${cop(i.precio * i.qty)}</small>
+              <small>Talla ${i.talla} · ${cop(i.precio * i.qty)}</small>
             </div>
             <button type="button" class="rm-btn" onclick="eliminar(${idx})">Quitar</button>
           </div>`).join("")
@@ -507,7 +429,7 @@
       const notas = document.getElementById("cNotas").value.trim();
 
       let msg = `Hola *Urbano Studio*, quiero hacer este pedido:%0A%0A`;
-      carrito.forEach(i => { msg += `• ${i.qty}x ${i.nombre} (Talla ${i.talla}, ${i.color}) - ${cop(i.precio * i.qty)}%0A`; });
+      carrito.forEach(i => { msg += `• ${i.qty}x ${i.nombre} (Talla ${i.talla}) - ${cop(i.precio * i.qty)}%0A`; });
       msg += `%0A*Total:* ${cop(total)}%0A*Cliente:* ${encodeURIComponent(nombre)}%0A*Teléfono:* ${encodeURIComponent(tel)}%0A*Envío:* ${encodeURIComponent(direccion)}%0A*Pago:* ${encodeURIComponent(pago)}%0A`;
       if (notas) msg += `*Notas:* ${encodeURIComponent(notas)}%0A`;
       window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank");
