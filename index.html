@@ -370,6 +370,13 @@
       renderGrid();
     }
 
+    function renderFilters() {
+      const cats = ["Todas", ...new Set(productos.map(p => p.cat))];
+      document.getElementById("filters").innerHTML = cats.map(c =>
+        `<button type="button" class="filter-btn ${c === catActiva ? 'active' : ''}" onclick="catActiva='${c}';renderFilters();renderGrid();">${c}</button>`
+      ).join("");
+    }
+
     function renderGrid() {
       const list = catActiva === "Todas" ? productos : productos.filter(p => p.cat === catActiva);
       document.getElementById("grid").innerHTML = list.map(p => {
